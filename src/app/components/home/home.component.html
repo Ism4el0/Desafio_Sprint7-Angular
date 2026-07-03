@@ -1,0 +1,80 @@
+<div class="home-wrapper">
+  <!-- Menu Hamburguer (Sidebar) -->
+  <div class="sidebar" [class.open]="isSidebarOpen">
+    <div class="sidebar-header">
+      <div class="d-flex align-items-center">
+        <img src="/assets/ford.png" alt="Ford Logo" height="20" class="me-2">
+        <span class="fw-bold">Navegação</span>
+      </div>
+      <button class="btn btn-close btn-close-white" (click)="toggleSidebar()"></button>
+    </div>
+    <div class="sidebar-body">
+      <a routerLink="/home" class="sidebar-link active" (click)="toggleSidebar()">
+        <i class="bi bi-house-door me-3"></i> Home
+      </a>
+      <a routerLink="/dashboard" class="sidebar-link" (click)="toggleSidebar()">
+        <i class="bi bi-speedometer2 me-3"></i> Dashboard
+      </a>
+    </div>
+  </div>
+  
+  <!-- Overlay da Sidebar -->
+  <div class="sidebar-overlay" *ngIf="isSidebarOpen" (click)="toggleSidebar()"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom px-4 py-3">
+    <div class="container-fluid">
+      <div class="d-flex align-items-center">
+        <button class="btn btn-link text-dark me-3 p-0 menu-toggle" (click)="toggleSidebar()">
+          <i class="bi bi-list fs-3"></i>
+        </button>
+        <span class="navbar-brand fw-bold text-primary mb-0 h1">Home</span>
+      </div>
+      
+      <!-- Logotipo centralizado da Ford com link para a Home -->
+      <div class="navbar-logo-center">
+        <a routerLink="/home" class="d-inline-block">
+          <img src="/assets/ford.png" alt="Ford Logo" height="28">
+        </a>
+      </div>
+      
+      <div class="d-flex align-items-center">
+        <!-- Perfil e Dropdown -->
+        <div class="user-profile-container">
+          <button class="btn btn-link p-0 text-muted" (click)="toggleUserDropdown()" title="Perfil">
+            <i class="bi bi-person-circle fs-4"></i>
+          </button>
+          
+          <div class="user-dropdown-menu" [class.show]="isUserDropdownOpen">
+            <div class="dropdown-user-info">
+              <p class="mb-0 fw-bold text-dark">{{ userName }}</p>
+              <span class="text-muted small">{{ userEmail }}</span>
+            </div>
+            <button class="dropdown-item-custom" (click)="openChangePasswordModal()">
+              <i class="bi bi-key me-2 text-primary"></i> Alterar senha
+            </button>
+            <button class="dropdown-item-custom border-top" (click)="logout()">
+              <i class="bi bi-box-arrow-right me-2 text-danger"></i> Sair
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="content-area d-flex align-items-center justify-content-center">
+    <div class="welcome-card card border-0 shadow-lg p-5 text-center">
+      <h1 class="text-primary fw-bold mb-3">Bem-vindo à Ford!</h1>
+      <p class="text-muted fs-5 mb-5">Você está conectado ao sistema de gestão estratégica de frotas. Explore os dados de telemetria e performance dos nossos veículos.</p>
+      
+      <div class="d-grid gap-3 col-10 mx-auto">
+        <a routerLink="/dashboard" class="btn btn-primary btn-lg py-3 rounded-pill fw-bold">
+          ACESSAR DASHBOARD
+        </a>
+        <button (click)="logout()" class="btn btn-link text-muted text-decoration-none">
+          Sair da conta
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

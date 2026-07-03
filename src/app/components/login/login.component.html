@@ -1,0 +1,55 @@
+<div class="login-wrapper bg-white vh-100 w-100 d-flex flex-column flex-md-row">
+  <!-- Lado Esquerdo: Imagem da Ranger (Fundo Branco) -->
+  <div class="d-none d-md-flex col-md-7 align-items-center justify-content-center bg-white p-5">
+    <img src="/assets/ranger.png" alt="Ford Ranger" class="img-fluid ranger-login-img">
+  </div>
+
+  <!-- Lado Direito: Formulário de Login Lateral -->
+  <div class="col-12 col-md-5 d-flex align-items-center justify-content-center bg-light p-5 border-start border-light shadow-sm">
+    <div class="login-box w-100" style="max-width: 400px;">
+      <div class="text-center mb-5">
+        <!-- Logotipo da Ford -->
+        <img src="/assets/ford.png" alt="Ford Logo" class="mb-4" style="max-width: 150px;">
+        <h4 class="text-primary fw-bold">Boas-vindas</h4>
+      </div>
+      
+      <form (ngSubmit)="login()" #loginForm="ngForm">
+        <!-- Campo Nome/Usuário -->
+        <div class="mb-3">
+          <div class="input-group">
+            <span class="input-group-text bg-white border-end-0"><i class="bi bi-person text-muted"></i></span>
+            <input type="text" class="form-control border-start-0 ps-0" name="nome" 
+                   [(ngModel)]="usuario.nome" placeholder="Insira seu e-mail ou usuário" required>
+          </div>
+        </div>
+        
+        <!-- Campo Senha -->
+        <div class="mb-4">
+          <div class="input-group">
+            <span class="input-group-text bg-white border-end-0"><i class="bi bi-lock text-muted"></i></span>
+            <input type="password" class="form-control border-start-0 ps-0" name="senha" 
+                   [(ngModel)]="usuario.senha" placeholder="Insira sua senha" required>
+          </div>
+        </div>
+
+        <!-- Logar Automaticamente -->
+        <div class="mb-4 text-start d-flex justify-content-between align-items-center">
+          <div class="form-check form-switch m-0">
+            <input type="checkbox" class="form-check-input" id="remember" role="switch">
+            <label class="form-check-label text-muted small" for="remember">Logar automaticamente</label>
+          </div>
+        </div>
+
+        <!-- Botão Entrar -->
+        <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill fw-bold py-2 shadow-sm" [disabled]="!loginForm.form.valid">
+          Entrar
+        </button>
+        
+        <!-- Mensagem de Erro -->
+        <div *ngIf="erro" class="alert alert-danger mt-3 py-2 small border-0 text-center">
+          {{ erro }}
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

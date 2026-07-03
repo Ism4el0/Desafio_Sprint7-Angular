@@ -1,0 +1,73 @@
+.dashboard-wrapper {
+  background-color: #ffffff;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+}
+
+.text-primary {
+  color: #003478 !important;
+}
+
+.custom-card {
+  border-radius: 8px;
+  background-color: #ffffff;
+  border: 1px solid #e9ecef !important;
+}
+
+.select-custom {
+  font-weight: 500;
+  color: #003478;
+  cursor: pointer;
+}
+
+.main-vehicle-img {
+  max-height: 380px;
+  filter: drop-shadow(0 15px 25px rgba(0,0,0,0.08));
+  transition: all 0.5s ease-in-out;
+}
+
+.vehicle-display-area {
+  background-color: #ffffff;
+}
+
+.custom-table thead th {
+  background-color: #f8f9fa;
+  color: #6c757d;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-top: none;
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+
+.custom-table tbody td {
+  padding-top: 15px;
+  padding-bottom: 15px;
+  font-size: 0.9rem;
+  border-color: #f1f1f1;
+}
+
+.status-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.input-group-text {
+  border-radius: 8px 0 0 8px;
+}
+
+.form-control {
+  border-radius: 0 8px 8px 0;
+}
+
+.menu-toggle:hover {
+  color: #003478 !important;
+}
+
+.user-profile {
+  cursor: pointer;
+}
